@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Website 🌐</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+
+/* -------- GLOBAL STYLES -------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    color: white;
+}
+
+/* -------- HERO -------- */
+.hero {
+    height: 100vh;
+    width: 100%;
+    background: url('image copy 4.png') 60% center/cover no-repeat;
+    position: relative;
+}
+.projects {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.project-card {
+    text-align: center;
+    width: 250px;
+}
+
+.project-img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+
+/* Overlay */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+
+}
+
+.frame {
+    position: absolute;
+    inset: 20px;
+    border: 2px solid rgba(255,255,255,0.5);
+    pointer-events: none;
+    z-index: 10;
+}
+.framee {
+    position: absolute;
+    inset: 20px;
+    border: 2px solid #9e9fa0;
+    pointer-events: none;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+}
+
+nav {
+    position: absolute;
+top: 40px;
+right: 60px;
+display: flex; /* <-- THIS IS THE ERROR */
+gap: 40px;
+font-size: 17.4px;
+letter-spacing: 1.5px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    opacity: 0.8;
+}
+nav a:hover { opacity: 1; }
+
+/* -------- HERO CONTENT -------- */
+.hero-content {
+    position: absolute;
+    bottom: 150px;
+    left: 80px;
+    max-width: 600px;
+    color: white;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: white;
+}
+
+.hero-text {
+    margin-top: 20px;
+    max-width: 450px;
+    opacity: 0.9;
+    color: white;
+}
+
+/* Buttons */
+.btn-box {
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+
+    @keyframes glitter {
+    0% { text-shadow: 0 0 5px #ffb6d9; }
+    50% { text-shadow: 0 0 8px #ffcdea, 0 0 12px #ffe6f4; }
+    100% { text-shadow: 0 0 5px #ffb6d9; }
+}
+}
+
+button {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid white;
+    padding: 10px 25px;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+/* Hover button */
+.pink-hover-btn:hover {
+    background: #ffd6e7;
+    color: black;
+    border-color: #ffd6e7;
+    box-shadow: 0 0 10px #ffd6e7;
+}
+.white-hover-btn:hover {
+    background: white;
+    color: black;
+    border-color: white;
+    box-shadow: 0 0 10px white;
+}
+section {
+    box-shadow: 0 0 20px rgba(255, 182, 216, 0.25);
+    transition: 0.3s ease;
+}
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(255, 182, 216, 0.45);
+}
+section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #e78ab3;
+    margin-bottom: 15px;
+    text-shadow: 0 0 8px rgba(255, 200, 230, 0.5);
+}
+/* 💗 Heart Underline */
+section h2::after {
+    content: "❤︎ ❤︎ ❤︎";
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #ff9ecf;
+    letter-spacing: 6px;
+    opacity: 0.8;
+}
+.projects-section {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.projects-title {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #e48fb1;
+}
+
+.projects-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;   /* mobile friendly */
+}
+
+
+/* CARD DESIGN */
+.project-card {
+    width: 260px;
+    padding: 20px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+/* IMAGE */
+.project-img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* TEXT */
+.project-card h3 {
+    color: #4a90e2;
+    margin-bottom: 10px;
+}
+
+/* darker blue for arcade card */
+.arcade-card h3 {
+    color: #0052cc;
+}
+
+.project-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+section h2::before {
+    content: "✿ ✿ ✿";
+    display: block;
+    color: #ffbcd9;
+    font-size: 18px;
+    margin-bottom: 10px;
+    letter-spacing: 8px;
+    opacity: 0.7;
+}
+
+
+/* 💗 Soft Paragraphs */
+section p {
+    font-family: 'Inter', sans-serif;
+    color: #444;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.7;
+    display: inline;
+    opacity: 0.9;
+}
+
+/* PASTEL BACKGROUNDS */
+#profile{
+    background: #ffe9f3; /* baby pink */
+}
+
+#academic{
+    background: #f4eaff; /* lavender */
+}
+
+#project {
+    background: #fff5fc; /* very pale rose */
+}
+
+#certifications {
+    background: #e4f2ff; /* soft baby blue */
+}
+#achievements {
+    background: #e8fff4; /* soft mint green */
+}
+#internship {
+    background: #fff1e6; /* soft peach */
+}
+
+/* Image styling */
+.project-img {
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.project-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* -------- FOOTER -------- */
+footer {
+    text-align: left;
+    padding: 10px 0px 1rem 3.1rem;
+    color: rgb(241, 172, 184);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    font-family: 'Inter', sans-serif;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 999;
+
+        @keyframes glitter {
+    0% { text-shadow: 0 0 18px #ffb6d9; }
+    50% { text-shadow: 0 0 21px #ffcdea, 0 0 12px #ffe6f4; }
+    100% { text-shadow: 0 0 18px #ffb6d9; }
+}
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    opacity: 0.9;
+    position: relative;
+    display: inline-block;
+    animation: glitter 2s infinite linear;
+}
+
+@keyframes glitter {
+    0% { text-shadow: 0 0 2px #ffb6d9; }
+    50% { text-shadow: 0 0 5px #ffcdea, 0 0 12px #ffe6f4; }
+    100% { text-shadow: 0 0 2px #ffb6d9; }
+}
+
+/* 🌷 Soft Moving Blobs */
+.blob-bg {
+    position: relative;
+    overflow: hidden;
+    padding: 60px;
+}
+
+.blob-bg::before,
+.blob-bg::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #ffd6e7; /* light pink blob */
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+    animation: float 9s infinite ease-in-out;
+}
+
+.blob-bg::after {
+    background: #e5d6ff; /* lavender blob */
+    width: 250px;
+    height: 250px;
+    top: 60%;
+    left: 60%;
+    animation-duration: 12s;
+}
+
+@keyframes float {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(30px, -40px); }
+    100% { transform: translate(0,0); }
+}
+
+
+/* -----------------------------------------------------
+                 🌸 RESPONSIVE DESIGN
+------------------------------------------------------*/
+
+/* -------- TABLETS (768px - 1023px) -------- */
+@media (max-width: 1024px) {
+
+    nav {
+        top: 30px;
+        right: 30px;
+        gap: 20px;
+        font-size: 12px;
+    }
+
+    .hero-title {
+        font-size: 45px;
+    }
+
+    .hero-content {
+        bottom: 120px;
+        left: 50px;
+    }
+
+    button {
+        padding: 8px 20px;
+        font-size: 14px;
+    }
+}
+
+/* -------- MOBILE (under 768px) -------- */
+@media (max-width: 768px) {
+
+    /* NAVBAR: Stack vertically for mobile */
+    nav {
+        
+        top: 20px;
+        right: 0;
+        left: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 20px;
+        padding: 0 10px;
+    }
+
+    nav a {
+        padding: 5px 10px;
+        background: rgba(255,255,255,0.15);
+        border-radius: 6px;
+    }
+
+    /* HERO TEXT */
+    .hero-content {
+        left: 30px;
+        bottom: 100px;
+        max-width: 80%;
+    }
+
+    .hero-title {
+        font-size: 35px;
+        line-height: 1.2;
+    }
+
+    .hero-text {
+        font-size: 14px;
+        max-width: 90%;
+    }
+
+    /* BUTTONS */
+    .btn-box {
+        flex-direction: column;
+        gap: 15px;
+        width: 70%;
+    }
+
+    button {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px 0;
+    }
+
+    /* FOOTER */
+    footer {
+        font-size: 12px;
+        text-align: center;
+        padding-left: 0;
+    }
+}
+@media (max-width: 768px) {
+    .hero {
+        background-position: 40% center;
+        background-size: cover;
+    }
+}
+
+/* -------- SMALL MOBILE (under 480px) -------- */
+@media (max-width: 480px) {
+
+    nav {
+        font-size: 11px;
+    }
+
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .hero-content {
+        bottom: 90px;
+        left: 20px;
+    }
+
+    .hero-text {
+        font-size: 13px;
+    }
+@media (max-width: 768px) {
+    .hero {
+        background-position: 80% center !important;
+    }
+}
+
+
+    .btn-box {
+        width: 80%;
+    }
+
+    footer {
+        font-size: 11px;
+    }
+}
+
+
+</style>
+
+</head>
+<body>
+
+<section class="hero">
+
+    <div class="overlay"></div>
+    <div class="frame"></div>
+
+    <nav>
+        
+        <a href="#project">Projects</a> 
+        <a href="#academic">Academic Details</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#internship">Internship</a>
+        <a href="#achievements">Acheivements</a>
+        <a href="#profile">Profile</a>
+    </nav>
+
+    <div class="hero-content">
+        <h1 class="hero-title">
+            MAKING WEB, <br> A Prettier Place
+        </h1>
+
+        <p class="hero-text">
+            “I create soft, aesthetic and meaningful digital experiences 
+            that make the web a prettier and more welcoming place. 💗”
+        </p>
+
+        <div class="btn-box">
+            <button onclick="document.getElementById('project').scrollIntoView({behavior:'smooth'})" class="pink-hover-btn">🌷 VIEW MY CREATION</button>
+            
+            <button onclick="document.getElementById('profile').scrollIntoView({behavior:'smooth'})" class="white-hover-btn">
+            🤍 LET’S CONNECT
+            </button>
+        </div>
+    </div>
+
+</section>
+<section id="project" class="blob-bg">
+    <div class="framee"></div>
+    <h2>Projects</h2>
+    <!-- Projects Section -->
+    <section class="projects-section">
+        <div class="projects-container">
+            <div class="project-card">
+                <a href="index.html">
+                    <img src="blueguess.png" class="project-img">
+                </a>
+                <h3>Guess My Number Game</h3>
+                <p>A fun interactive number guessing game built using JavaScript.</p>
+            </div>
+
+            <div class="project-card">
+                <a href="eco.html">
+                    <img src="image.png" class="project-img">
+                </a>
+                <h3>Eco-Friendly Route</h3>
+                <p>To track the non-pollution, eco-friendly route between 2 cities</p>
+            </div>
+            <div class="project-card">
+                <a href="tick-tack.html">
+                    <img src="ticktac.png" class="project-img">
+                </a>
+                <h3>Tik Tac Toe</h3>
+                <p>TA fun and simple two-player game where you take turns placing X and O to get three in a row and win.</p>
+            </div>
+            <div class="project-card arcade-card">
+                <a href="Arcade Classics.html">
+                    <img src="archade.png" class="project-img">
+                </a>
+                <h3>Arcade Classics</h3>
+                <p>Play classic games like Snake, Pong, and Breakout to repair each game module.</p>
+            </div>
+        </div>
+    </section>
+</section>
+
+<section id="academic" class="blob-bg">
+    <div class="framee"></div>
+    <h2>Academic Details</h2>
+<p>
+<strong>
+<br>I am currently pursuing Bachelor of Technology (B.Tech) in Computer Science and Engineering (CSE). <br>
+at SRM Institute of Science and Technology in Tiruchirapalli Campus. <br>
+My goal is to become a web designer creating modern, responsive, building visually appealing and user-friendly websites.<br>
+CGPA: 8.85<br>
+
+</strong>
+</p>
+</section>
+<section id="certifications" class="blob-bg">
+    <div class="framee"></div>
+    <h2>Certification</h2>
+        <section class="projects-section">
+        <div class="projects-container">
+                <div class="project-card">
+                    <a href="ProtoThon.png" target="_blank">
+  <img src="ProtoThon.png" class="project-img">
+</a>
+                <h3>ProtoThon</h3>
+                <p>ProtoThon 1.0 is a technical hackathon organized by SRM Institute of Science and Technology </p>
+            </div>
+            <div class="project-card">
+                <a href="Gravitas.png" target="_blank">
+  <img src="Gravitas.png" class="project-img">
+</a>
+                  
+                <h3>graVITas'25</h3>
+                <p>Gravitas’25, organized by Vellore Institute of Technology</p>
+            </div>
+            <div class="project-card">
+                      <a href="Horizon25.png"  target="_blank">
+  <img src="Horizon25.png" class="project-img">
+</a>
+
+                <h3>Horizon'25</h3>
+                <p>Horizon’25 is a technical symposium organized by KPR Institute of Engineering and Technology</p>
+            </div>
+            <div class="project-card">
+                  <a href="Innohack.png"  target="_blank">
+  <img src="Innohack.png" class="project-img">
+</a>
+                <h3>Innohack</h3>
+                <p>InnoHack is an innovation-driven hackathon Conducted by VIT</p>
+            </div>
+            </div>
+            </section>
+</section>
+<section id="internship" class="blob-bg">
+    <div class="framee"></div>
+    <h2>Internship</h2>
+            <section class="projects-section">
+        <div class="projects-container">
+    <div class="project-card">
+<a href="Short-term'.png" target="_blank">
+  <img src="Short-term'.png" class="project-img">
+</a>
+                <h3>iOS App development using swift</h3>
+                <p>5 Days Short term training program conducted by SRM IST Trichy</p>
+            </div>
+                <div class="project-card">
+                    <a href="ux.jpeg" target="_blank">
+  <img src="ux.jpeg" class="project-img">
+</a>
+                <h3>UI/UX Traineeship </h3>
+                <p>A UI/UX Traineeship completed at Mayyam</p>
+            </div>
+            </div>
+            </section>
+</section>
+<section id="profile" class="blob-bg">
+    <div class="framee"></div>
+    <h2>Student Profile</h2>
+    <p><br><strong>Name : Harshitha T S<br>
+Register No : RA2411003050260<br>
+E-mail : hiharshitha06@gmail.com<br>
+Skills : Full stack developer<br>
+    </S></p>
+</section>
+<footer>
+    <p>@Made by Harshitha💗</p>
+</footer>
+</body>
+</html>

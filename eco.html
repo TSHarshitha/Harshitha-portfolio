@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>coRoute – Green Path Finder for Tamil Nadu</title>
+  <link rel="stylesheet" href="eco.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.1.2/mapbox-gl.js"></script>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.1.2/mapbox-gl.css" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <h1>coRoute 🌿</h1>
+    <p>Green Path Finder for Tamil Nadu</p>
+  </header>
+
+  <section id="controls">
+    <div class="selectors">
+      <label for="start">Start City:</label>
+      <select id="start"></select>
+
+      <label for="end">Destination City:</label>
+      <select id="end"></select>
+
+      <button id="findRoute">Find Routes</button>
+    </div>
+  </section>
+
+  <div id="map"></div>
+
+  <section id="info">
+    <h2>Route Comparison</h2>
+    <div id="results">
+      <p>Select two cities and click <b>Find Routes</b> to begin.</p>
+    </div>
+    <div id="legend">
+      <span style="color: blue;">⬤ Pollution road</span> |
+      <span style="color: green;">⬤ Eco-Friendly Route</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 coRoute | Built for Smart Mobility Innovation</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="eco.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Arcade Repair Station</title>
+  <link rel="stylesheet" href="arcade.css">
+</head>
+<body>
+  <!-- game canvas or UI goes here -->
+<h1>🕹 Arcade Repair Station</h1>
+
+<div id="hub">
+  <button onclick="loadGame('snake')">Repair Snake Module</button>
+  <button onclick="loadGame('pong')">Repair Pong Module</button>
+  <button onclick="loadGame('breakout')">Repair Breakout Module</button>
+</div>
+
+<div class="game-container">
+  <canvas id="gameCanvas" width="500" height="500"></canvas>
+  <div class="status-bar">
+    <span id="status-score">Score: 0</span> &nbsp;|
+    <span id="status-lives">Lives: 0</span>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="games/snake.js"></script>
+<script src="games/pong.js"></script>
+<script src="games/breakout.js"></script>
+<script>
+function loadGame(name){
+  try{
+    if(name === "snake") startSnake()
+    if(name === "pong") startPong()
+    if(name === "breakout") startBreakout()
+  }catch(err){
+    console.error('error starting',name,err);
+    alert('Error launching '+name+': '+err.message);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: #f9fff9;
+  color: #333;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+header {
+  background: linear-gradient(90deg, #2e8b57, #3cb371);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+header p {
+  margin: 0.5rem 0 0 0;
+  font-size: clamp(0.9rem, 3vw, 1.1rem);
+}
+
+#controls {
+  background: #eafbea;
+  padding: 1rem;
+  text-align: center;
+}
+
+.selectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+label {
+  font-weight: 600;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+}
+
+select, button {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  min-width: 120px;
+}
+
+button {
+  background: #2e8b57;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #256d47;
+  transform: translateY(-2px);
+}
+
+#map {
+  height: 500px;
+  margin: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+#info {
+  background: #f3fff3;
+  padding: 1rem;
+  text-align: center;
+}
+
+#info h2 {
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+}
+
+#results {
+  margin: 1rem 0;
+  padding: 0.5rem;
+}
+
+#legend {
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+footer {
+  background: #2e8b57;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: clamp(0.8rem, 2vw, 0.95rem);
+}
+
+/* Tablet & Mobile Adjustments */
+@media (max-width: 768px) {
+  #map {
+    height: 350px;
+    margin: 10px;
+  }
+
+  select, button {
+    min-width: 100px;
+    padding: 0.4rem;
+  }
+
+  .selectors {
+    gap: 8px;
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+  #map {
+    height: 250px;
+    margin: 8px;
+  }
+
+  .selectors {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  select, button {
+    width: 100%;
+  }
+
+  #controls {
+    padding: 0.5rem;
+  }
+
+  #info {
+    padding: 0.75rem;
+  }
+}

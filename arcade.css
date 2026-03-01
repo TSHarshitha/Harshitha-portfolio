@@ -1,0 +1,81 @@
+body{
+  margin: 0;
+  font-family: monospace;
+
+  /* background image */
+  background: url("image-wm.png") center / cover no-repeat fixed;
+}
+h1 {
+  display: inline-block;
+  padding: 10px 20px;
+  backdrop-filter: blur(1px); /* Blurs the workshop image behind the text */
+  border-radius: 8px;
+  color: white;
+}
+button {
+  background: rgba(31, 1, 1, 0.6); /* Transparent dark brown */
+  color: #fafafa;
+  border: 1px solid rgba(250, 250, 250, 0.3);
+  padding: 10px;
+  margin: 10px;
+  cursor: pointer;
+  
+  /* Blurs the background image behind the button */
+  backdrop-filter: blur(5px); 
+  border-radius: 4px;
+}
+
+button:hover {
+  background: rgba(31, 1, 1, 0.9);
+  border-color: #fafafa;
+}
+
+
+canvas{
+  border: 2px solid  #333;
+  margin-top: 50px;
+  border-radius: 10px;
+  background-color: #fff;
+   box-shadow: 0 0 30px rgba(255, 255, 255, 0.2); /* Soft white glow */
+}
+
+/* game UI text colors */
+.score,
+.slow,
+.ready,
+.combo {
+  color: #1f0101;
+}
+
+/* 20px light grey frame container (use .frame on wrappers) */
+.frame {
+  border: 3px solid #ccc; /* lighter grey */
+  box-sizing: border-box;
+
+  /* equal gap inside frame */
+  padding: 60px;
+  border-radius: 15px;
+
+  /* center horizontally and give top/bottom space */
+  margin: 20px auto; /* auto horizontal, 20px vertical */
+  max-width: 100%;
+  background: rgba(255,255,255,0.05);
+}
+/* spacing tweaks for hub and game area */
+.hub {
+  padding-top: 3rem; /* leave extra gap at top inside frame */
+}
+
+.game-container {
+  margin-top: 2rem; /* breathing room above game canvas */
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* remove canvas top margin now handled by container */
+canvas{
+  margin-top: 0;
+}
